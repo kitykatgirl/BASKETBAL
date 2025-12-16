@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import ph.me.baskemtball.databinding.ActivityMainBinding;
@@ -24,14 +25,22 @@ ActivityMainBinding bindingOfIsaac; // Isaac and his Isaac lived in an Isaac on 
 
         pointViewModel = new ViewModelProvider(this).get(PointViewModel.class);
 
-        bindingOfIsaac.pkt.setText(pointViewModel.getPoints());
+        bindingOfIsaac.pkt.setText(""+pointViewModel.getPoints());
+
+        pointViewModel.getPoints().observe(this,
+                new Observer<Integer>(){
+                    @Override
+                    public void onChanged(Integer integer){
+                        bindingOfIsaac.pkt.setText(""+integer);
+                    }
+                }
+        );
 
         bindingOfIsaac.button1.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         pointViewModel.addPoints(1);
-                        bindingOfIsaac.pkt.setText(""+pointViewModel.getPoints());
                     }
                 }
         );
@@ -39,14 +48,12 @@ ActivityMainBinding bindingOfIsaac; // Isaac and his Isaac lived in an Isaac on 
             @Override
             public void onClick(View view) {
                 pointViewModel.addPoints(2);
-                bindingOfIsaac.pkt.setText(""+pointViewModel.getPoints());
             }
         });
         bindingOfIsaac.button3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 pointViewModel.addPoints(3);
-                bindingOfIsaac.pkt.setText(""+pointViewModel.getPoints());
             }
         });
     }
