@@ -3,11 +3,7 @@ package ph.me.baskemtball;
 import android.os.Bundle;
 import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -25,13 +21,23 @@ ActivityMainBinding bindingOfIsaac; // Isaac and his Isaac lived in an Isaac on 
 
         pointViewModel = new ViewModelProvider(this).get(PointViewModel.class);
 
-        bindingOfIsaac.pkt.setText(""+pointViewModel.getPoints());
+        bindingOfIsaac.pkt1.setText(""+ pointViewModel.getPoints1());
+        bindingOfIsaac.pkt2.setText(""+ pointViewModel.getPoints2());
 
-        pointViewModel.getPoints().observe(this,
+        pointViewModel.getPoints1().observe(this,
                 new Observer<Integer>(){
                     @Override
                     public void onChanged(Integer integer){
-                        bindingOfIsaac.pkt.setText(""+integer);
+                        bindingOfIsaac.pkt1.setText(""+integer);
+                    }
+                }
+        );
+
+        pointViewModel.getPoints2().observe(this,
+                new Observer<Integer>(){
+                    @Override
+                    public void onChanged(Integer integer){
+                        bindingOfIsaac.pkt2.setText(""+integer);
                     }
                 }
         );
@@ -40,20 +46,41 @@ ActivityMainBinding bindingOfIsaac; // Isaac and his Isaac lived in an Isaac on 
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        pointViewModel.addPoints(1);
+                        pointViewModel.addPoints1(1);
                     }
                 }
         );
         bindingOfIsaac.button2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                pointViewModel.addPoints(2);
+                pointViewModel.addPoints1(2);
             }
         });
         bindingOfIsaac.button3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                pointViewModel.addPoints(3);
+                pointViewModel.addPoints1(3);
+            }
+        });
+
+        bindingOfIsaac.button4.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        pointViewModel.addPoints2(1);
+                    }
+                }
+        );
+        bindingOfIsaac.button5.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                pointViewModel.addPoints2(2);
+            }
+        });
+        bindingOfIsaac.button6.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                pointViewModel.addPoints2(3);
             }
         });
     }
